@@ -25,13 +25,15 @@ options:
 
 ## Current issues:
 
-- [ ] Can only support writing everything in capital letters (AKA no lower case, no numbers, no special characters).
+- [x] Can only support writing everything in capital letters (AKA no lower case, no numbers, no special characters).
+    - Now has lowercase, numers, apostrophe, equals, and dash.
+    - [ ] Still need to add a "SPACE =" option, like in Character Select.
 - [x] Does not support spaces.
     - Now supports spaces.
 - [ ] Claims it can be run using `cf-text-generator` in the help docs, but that is not correct.
 
 ## Examples:
 
-![image](terumi.png)
+![image](YUUKI=TERUMI.png)
 
-![image](we&#32;love&#32;blazblue.png)
+![image](Systematical's&#32;Bullshit.png)

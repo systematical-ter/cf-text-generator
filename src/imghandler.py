@@ -29,6 +29,13 @@ class Imghandler:
         
         return output_images
     
+    def get_images_list(self, names: List[str]) -> List[Image.Image] :
+        output_images = []
+        for name in names:
+            output_images.append(self.letter_dict[name])
+        
+        return output_images
+    
     def combine_images(self, imgs: List[Image.Image]) -> Image.Image:
         width = sum(img.width for img in imgs)
         height = max(img.height for img in imgs)

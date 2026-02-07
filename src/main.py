@@ -1,9 +1,11 @@
 import argparse
 from imghandler import Imghandler
+from texthandler import TextHandler
 
 def main(img_folder: str, text: str, space_width: int):
+    th = TextHandler(text)
     imgh = Imghandler(img_folder, space_width)
-    letters = imgh.get_images(text)
+    letters = imgh.get_images_list(th.names)
     word = imgh.combine_images(letters)
     imgh.save_composite(word, f"{text}.png")
 
@@ -14,4 +16,4 @@ parser.add_argument("--space_width", help="Width of the space character. (Defaul
 
 if __name__ == "__main__":
     args = parser.parse_args()
-    main(args.img_folder, args.text.lower(), int(args.space_width))
+    main(args.img_folder, args.text, int(args.space_width))
