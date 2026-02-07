@@ -1,4 +1,4 @@
-# CF Font Generator
+# CF Text Generator
 
 Recreates the specified text using PNGs of the stage name (and character select) font from BBCF.
 
