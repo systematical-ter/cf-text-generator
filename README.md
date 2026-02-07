@@ -11,7 +11,7 @@ I highly recommend using `uv` and just running `uv sync`, then running `uv run s
 ## Usage:
 
 ```
-usage: python3 src/main.py [-h] img_folder text
+usage: python3 src/main.py [-h] [--space_width SPACE_WIDTH] img_folder "text"
 
 positional arguments:
   img_folder  Folder where letter images are found. (default: ./imgs)
@@ -19,16 +19,19 @@ positional arguments:
 
 options:
   -h, --help  show this help message and exit
+  --space_width SPACE_WIDTH
+                        Width of the space character. (Default: 30px)
 ```
 
 ## Current issues:
 
 - [ ] Can only support writing everything in capital letters (AKA no lower case, no numbers, no special characters).
-- [ ] Does not support spaces.
+- [x] Does not support spaces.
+    - Now supports spaces.
 - [ ] Claims it can be run using `cf-text-generator` in the help docs, but that is not correct.
 
 ## Examples:
 
 ![image](terumi.png)
 
-![image](weloveblazblue.png)
+![image](we&#32;love&#32;blazblue.png)

@@ -4,8 +4,9 @@ import os
 
 class Imghandler:
     letter_dict: Dict[str, Image.Image]
+    letter_height: int
 
-    def __init__(self, img_dir: str):
+    def __init__(self, img_dir: str, space_width: int = 30):
         files = os.listdir(img_dir)
         self.letter_dict = {}
 
@@ -14,6 +15,12 @@ class Imghandler:
             if os.path.isfile(fpath):
                 if os.path.splitext(fpath)[1] == ".png":
                     self.letter_dict[os.path.basename(fpath)[:-4]] = Image.open(fpath).convert('RGBA')
+                    self.letter_height = self.letter_dict[os.path.basename(fpath)[:-4]].height
+
+        self.create_space(space_width)
+
+    def create_space(self, width:int):
+        self.letter_dict[' '] = Image.new('RGBA', (width, self.letter_height), (0,0,0,0))
 
     def get_images(self, word:str) -> List[Image.Image] :
         output_images = []
